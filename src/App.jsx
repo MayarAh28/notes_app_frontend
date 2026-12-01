@@ -59,6 +59,7 @@ const App = () => {
     e.preventDefault();
     try {
       const user = await loginService.login({ username, password });
+      noteService.setToken(user.token);
       setUser(user);
       setUsername("");
       setPassword("");
@@ -110,7 +111,7 @@ const App = () => {
       <h1>Notes</h1>
       <Notification message={errorMessage} />
 
-      {!user && loginForm}
+      {!user && loginForm()}
       {user && (
         <div>
           <p>{user.name} logged in</p>
@@ -131,10 +132,7 @@ const App = () => {
           />
         ))}
       </ul>
-      <form onSubmit={addNote}>
-        <input value={newNote} onChange={handleNoteChange} />
-        <button type="submit">save</button>
-      </form>
+    
       <Footer />
     </div>
   );
