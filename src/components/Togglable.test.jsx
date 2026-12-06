@@ -1,7 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import Togglable from "./Togglable";
-import { expect } from "vitest";
 import userEvent from "@testing-library/user-event";
+import Togglable from "./Togglable";
 
 describe("<Togglable />", () => {
   beforeEach(() => {
@@ -28,17 +27,18 @@ describe("<Togglable />", () => {
 
     const element = screen.getByText("togglable content");
     expect(element).toBeVisible();
+  });
 
-    test("toggled content can be closed", async () => {
-      const user = userEvent.setup();
-      const button = screen.getByText("show...");
-      await user.click(button);
+  test("toggled content can be closed", async () => {
+    const user = userEvent.setup();
 
-      const closeButton = screen.getByText("cancel");
-      await user.click(closeButton);
+    const button = screen.getByText("show...");
+    await user.click(button);
 
-      const element = screen.getByText("togglable content");
-      expect(element).not.toBeVisible();
-    });
+    const closeButton = screen.getByText("cancel");
+    await user.click(closeButton);
+
+    const element = screen.getByText("togglable content");
+    expect(element).not.toBeVisible();
   });
 });
